@@ -113,3 +113,15 @@ materials.
 ## Disclaimer
 
 This is not an official Google product.
+
+## Checkout contents and verification
+
+This fork contains the [protocol buffer schema](contest_problem.proto), [Bazel targets](BUILD), [C++ record reader](print_names.cc), [Python record reader](print_names_and_sources.py), and [C++ data test](load_data_test.cc). The Riegeli dataset files themselves are downloaded separately as described below. The Python reader requires both the generated `contest_problem_pb2` module and Riegeli; it is not a standalone Python script without those dependencies.
+
+A dependency-free Python syntax check is:
+
+```sh
+python3 -m py_compile print_names_and_sources.py
+```
+
+This does not substitute for the full Bazel build or data-dependent tests.
